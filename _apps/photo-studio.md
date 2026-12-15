@@ -12,7 +12,7 @@ screenshots:
   - { src: /images/apps/photo-studio/astro.jpg, caption: "Astro tab: gradient removal, neutralization and stretch of a stacked image" }
   - { src: /images/apps/photo-studio/curves-levels.jpg, caption: "Curves and GIMP-style Levels for each color channel" }
   - { src: /images/apps/photo-studio/auto-filters.jpg, caption: "Auto, filters and presets" }
-  - { src: /images/apps/photo-studio/phone.jpg, caption: "The same app on an iPhone" }
+  - { src: /images/apps/photo-studio/phone.jpg, caption: "On an iPhone: Light › Exposure pinned, with the ruler slider" }
 ---
 ## Overview
 
@@ -28,6 +28,9 @@ The desktop and phone versions are the same app with the same tools. Open it in 
 - **Masks:** AI Subject, Brush, Linear and Radial gradients, Color and Luminance range, Stars only and Background only, combined with Add, Subtract and Intersect.
 - **Astrophotography:** auto-stretch, arcsinh and generalized hyperbolic stretch, GIMP-style Levels for R, G and B, gradient removal, background neutralization, green-noise removal (SCNR), star reduction and hot-pixel removal.
 - **Clean Up, crop and perspective:** heal spots, straighten, fix converging verticals.
+- **Markup and signatures:** pen, marker, arrows, shapes, speech bubbles and text, plus a signature you can draw, type or upload.
+- **Layers:** put a second image on top, move, resize and rotate it, set its opacity, crop it to a shape or a hand-drawn outline, and edit it separately.
+- **iPhone-style phone layout:** one bottom bar with pinned tools, value dials and a ruler slider.
 - **Science tools:** pixel inspector, false-color maps, scale bar and measuring, and an edit report with an integrity summary for figures.
 - **Favorites, Night mode and export:** pin your most-used sliders, use a red screen in the field, export JPEG, 16-bit TIFF or PNG with or without GPS location.
 
