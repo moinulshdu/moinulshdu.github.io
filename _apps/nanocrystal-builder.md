@@ -1,12 +1,12 @@
 ---
 title: "Nanocrystal Builder"
 order: 2
-tagline: "Atomistic .xyz models of nanocrystals of any shape, size and truncation — straight from CIF files."
+tagline: "Has the ability to make naocrystals of any shape, size and truncation from a user defined .cif file."
 icon: /images/apps/nanocrystal-builder.svg
 repo: "NanocrystalBuilder"            # GitHub repository name (github.com/moinulshdu/<repo>)
 status: released          # released  or  coming-soon
 web_app: "https://moinulshdu.github.io/NanocrystalBuilder/"  # browser / phone version
-platforms: [Windows, macOS, Linux, Web (phone, tablet, computer)]
+platforms: [Windows, macOS, Linux, Browser iPhone Android Computer]
 tags: [Crystallography, Modelling, PDF analysis]
 screenshots:
   - { src: /images/apps/nanocrystal-builder/main-window.png, caption: "A truncated CdSe tetrahedron coloured by number of bonds, with its atom counts and coordination" }
@@ -17,7 +17,14 @@ screenshots:
 ---
 ## Overview
 
-Nanocrystal Builder generates atom-by-atom models (.xyz files) of nanocrystals from a crystal structure (.cif). I built it for pair distribution function (PDF) analysis, where every plausible structure of one nanocrystal has to be built and tested against the data. It replaced three separate scripts I used to make, rotate and draw models, and it draws the models in the style of VESTA. It runs as a desktop app and, since version 2.0, as a web app on phones, tablets and computers, with nothing to install.
+Nanocrystal Builder generates atom-by-atom models (.xyz files) of nanocrystals from any crystal structure (.cif file). You choose a shape that suits the crystal structure and set its size and other parameters, such as the diameter of a sphere, the edge length of a tetrahedron or a cube, and how far the corners are truncated. This removes the tedious work of cutting a finite nanocrystal out of the bulk crystal by hand, one plane at a time. Advanced users can still cut along any planes they choose.
+
+Models render quickly, with an optional perspective view. The main advantage is series mode: it builds a whole family of nanocrystals of the same shape in one go and saves each as an .xyz file. This is especially useful for methods such as pair distribution function (PDF) analysis, where many candidate structures must be built and tested against the data.
+
+Nanocrystal Builder runs as a desktop app on Windows, macOS and Linux, and is easy to install. Since version 2.0, it also runs [in a web browser](https://moinulshdu.github.io/NanocrystalBuilder/), so you can build and view nanocrystals, or a whole series of them, on your phone.
+
+If you use Nanocrystal Builder in your work, a gentle acknoledgement will be highly appreciated. To cite, please use **Cite this repository** button on its [GitHub page](https://github.com/moinulshdu/NanocrystalBuilder), and cite the crystal structures you used. The app shows the source paper and database link for each structure. 
+
 
 ## Key features
 
