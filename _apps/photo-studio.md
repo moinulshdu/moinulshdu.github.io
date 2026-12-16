@@ -7,12 +7,13 @@ repo: "PhotoStudio"            # GitHub repository name (github.com/moinulshdu/<
 status: released          # released  or  coming-soon
 web_app: "https://moinulshdu.github.io/PhotoStudio/"  # optional link to a browser / phone version
 platforms: [Windows, macOS, Linux, iPhone, Android]
-tags: [Photography, Astrophotography, Image processing]
+tags: [Photography, Astrophotography, Image processing, Electron microscopy]
 screenshots:
   - { src: /images/apps/photo-studio/astro.jpg, caption: "Astro tab: gradient removal, neutralization and stretch of a stacked image" }
   - { src: /images/apps/photo-studio/curves-levels.jpg, caption: "Curves and GIMP-style Levels for each color channel" }
   - { src: /images/apps/photo-studio/auto-filters.jpg, caption: "Auto, filters and presets" }
   - { src: /images/apps/photo-studio/phone.jpg, caption: "On an iPhone: Light › Exposure pinned, with the ruler slider" }
+  - { src: /images/apps/photo-studio/particles.jpg, caption: "Particles tab: ImageJ-style TEM particle analysis with size histogram and fits" }
 ---
 ## Overview
 
@@ -32,8 +33,9 @@ The desktop and phone versions are the same app with the same tools. Open it in 
 - **Layers:** put a second image on top, move, resize and rotate it, set its opacity, crop it to a shape or a hand-drawn outline, and edit it separately.
 - **iPhone-style phone layout:** one bottom bar with pinned tools, value dials and a ruler slider.
 - **Science tools:** pixel inspector, false-color maps, scale bar and measuring, and an edit report with an integrity summary for figures.
+- **TEM / SEM particle analysis (ImageJ-style):** scale read from the file or the scale bar, background subtraction, ImageJ threshold methods, watershed separation, shape-based size for spheres, cubes, tetrahedra, octahedra, rods and plates, hand corrections, saveable analysis presets per sample and instrument, a results table with size histogram and Gaussian/log-normal fits, multi-image datasets, and FFT d-spacings for HRTEM.
 - **Favorites, Night mode and export:** pin your most-used sliders, use a red screen in the field, export JPEG, 16-bit TIFF or PNG with or without GPS location.
 
 ## Who it is for
 
-Photographers who post-process DSLR or mirrorless photos and stacked astro images, and scientists who need careful, documented image adjustments — on a computer or a phone.
+Photographers who post-process DSLR or mirrorless photos and stacked astro images, and scientists who need careful, documented image adjustments and nanoparticle size statistics from electron micrographs — on a computer or a phone.
