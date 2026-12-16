@@ -68,7 +68,7 @@
     b.addEventListener("click", function () {
       var el = document.querySelector(b.dataset.copy); if (!el) return;
       var text = el.textContent.trim();
-      var done = function () { b.textContent = "Copied ✓"; b.classList.add("done"); setTimeout(function () { b.textContent = "Copy"; b.classList.remove("done"); }, 1800); };
+      var done = function () { b.textContent = "Copied \u2713"; b.classList.add("done"); setTimeout(function () { b.textContent = "Copy"; b.classList.remove("done"); }, 1800); };
       var fallback = function () {
         var r = document.createRange(); r.selectNodeContents(el);
         var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
