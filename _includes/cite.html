@@ -1,0 +1,18 @@
+{%- comment -%} "How to cite" box with copy buttons. Use {% include cite.html %} in an app page whose front matter has citation (and optionally bibtex). {%- endcomment -%}
+{%- if page.citation -%}
+<div class="cite-box" id="cite">
+  <div class="cite-row">
+    <p class="cite-text" id="cite-text"><strong>Cite as:</strong> <span>{{ page.citation | escape }}</span></p>
+    <button type="button" class="btn copy-btn" data-copy="#cite-text span" aria-label="Copy the citation">Copy</button>
+  </div>
+  {%- if page.bibtex %}
+  <details class="cite-bib">
+    <summary>BibTeX</summary>
+    <div class="cite-row">
+      <pre id="cite-bibtex">{{ page.bibtex | strip | escape }}</pre>
+      <button type="button" class="btn copy-btn" data-copy="#cite-bibtex" aria-label="Copy the BibTeX entry">Copy</button>
+    </div>
+  </details>
+  {%- endif %}
+</div>
+{%- endif -%}

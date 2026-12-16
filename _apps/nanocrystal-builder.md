@@ -23,7 +23,9 @@ Models render quickly, with an optional perspective view. The main advantage is 
 
 Nanocrystal Builder runs as a desktop app on Windows, macOS and Linux, and is easy to install. Since version 2.0, it also runs [in a web browser](https://moinulshdu.github.io/NanocrystalBuilder/), so you can build and view nanocrystals, or a whole series of them, on your phone.
 
-If you use Nanocrystal Builder in your work, a gentle acknoledgement will be highly appreciated. To cite, please use **Cite this repository** button on its [GitHub page](https://github.com/moinulshdu/NanocrystalBuilder), and cite the crystal structures you used. The app shows the source paper and database link for each structure. 
+If Nanocrystal Builder helps your work, please cite it. Copy the reference or the BibTeX entry below, or use the **Cite this repository** button on its [GitHub page](https://github.com/moinulshdu/NanocrystalBuilder). Please also cite the crystal structures you used; the app shows the source paper and database link for each one.
+
+{% include cite.html %}
 
 
 ## Key features

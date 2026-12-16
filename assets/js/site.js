@@ -62,4 +62,20 @@
     lb.addEventListener("click", function () { lb.hidden = true; img.src = ""; });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") lb.hidden = true; });
   }
+
+  // Copy buttons (citation box): copy the text of the element named in data-copy
+  document.querySelectorAll(".copy-btn[data-copy]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var el = document.querySelector(b.dataset.copy); if (!el) return;
+      var text = el.textContent.trim();
+      var done = function () { b.textContent = "Copied ✓"; b.classList.add("done"); setTimeout(function () { b.textContent = "Copy"; b.classList.remove("done"); }, 1800); };
+      var fallback = function () {
+        var r = document.createRange(); r.selectNodeContents(el);
+        var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+        try { if (document.execCommand("copy")) { done(); sel.removeAllRanges(); return; } } catch (e) { /* leave it selected */ }
+        b.textContent = "Press Ctrl+C";
+      };
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
+    });
+  });
 })();
