@@ -5,7 +5,7 @@ summary: >-
   distribution function for nanocrystal samples: installing Dioptas,
   PDFgetX3 and DiffPy-CMI on Windows or macOS, calibrating with CeO₂,
   making G(r), and fitting a whole series of atomistic cluster models.
-thumbnail: ""        # optional picture for the box on the Learn page, e.g. "/images/links/pdf-analysis-setup-guide/thumbnail-PDF.png"
+thumbnail: "/images/links/pdf-analysis-setup-guide/thumbnail-PDF.png"
 youtube: ""          # optional YouTube link; its preview picture is shown in the box
 animation: ""        # optional short looping animation (.gif, .mp4 or .webm)
 updated: 2026-12-17
