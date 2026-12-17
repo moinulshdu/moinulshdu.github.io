@@ -461,3 +461,10 @@ html[data-theme="dark"] .lightbox { background: rgba(0, 0, 0, .9); }
   .link-card { flex-direction: column; }
   .link-media { flex-basis: auto; border-right: 0; border-bottom: 1px solid var(--line); }
 }
+
+/* Copy button on code blocks (assets/js/site.js) */
+.code-wrap { position: relative; margin: 1em 0; }
+.code-wrap > pre { margin: 0; padding-right: 76px; }
+.code-copy { position: absolute; top: 8px; right: 8px; padding: 4px 10px; border-radius: 6px; border: 1px solid rgba(255, 255, 255, .25); background: rgba(255, 255, 255, .08); color: #f2f2f2; font: 600 .78rem/1.2 var(--sans); cursor: pointer; }
+.code-copy:hover { background: rgba(255, 255, 255, .2); }
+.code-copy.done { border-color: #7fd18b; color: #7fd18b; }

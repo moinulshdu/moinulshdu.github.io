@@ -98,4 +98,30 @@
       if (phone && navigator.share) { navigator.share({ title: title, url: url }).catch(function () {}); } else { copy(); }
     });
   });
+
+  // Copy button on every code block in a page's text (guides, articles, courses)
+  document.querySelectorAll(".prose pre").forEach(function (pre) {
+    if (pre.closest(".cite-box")) return;  // the citation box has its own Copy button
+    var box = document.createElement("div");
+    box.className = "code-wrap";
+    pre.parentNode.insertBefore(box, pre);
+    box.appendChild(pre);
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "code-copy";
+    b.textContent = "Copy";
+    b.setAttribute("aria-label", "Copy this code");
+    box.appendChild(b);
+    b.addEventListener("click", function () {
+      var text = (pre.querySelector("code") || pre).innerText.replace(/\n+$/, "");
+      var done = function (t) { b.textContent = t; b.classList.add("done"); setTimeout(function () { b.textContent = "Copy"; b.classList.remove("done"); }, 1600); };
+      var fallback = function () {
+        var t = document.createElement("textarea"); t.value = text; t.setAttribute("readonly", ""); t.style.position = "fixed"; t.style.opacity = "0";
+        document.body.appendChild(t); t.select();
+        try { done(document.execCommand("copy") ? "Copied \u2713" : "Press Ctrl+C"); } catch (e) { done("Press Ctrl+C"); }
+        document.body.removeChild(t);
+      };
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(function () { done("Copied \u2713"); }, fallback); else fallback();
+    });
+  });
 })();
