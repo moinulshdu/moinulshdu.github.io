@@ -15,13 +15,13 @@ screenshots:
   - { src: /images/apps/nanocrystal-builder/unit-cell-bond-report.png, caption: "A wurtzite unit cell drawn as in VESTA, with the bond report of the CIF file" }
   - { src: /images/apps/nanocrystal-builder/series.png, caption: "Series: every candidate model for one nanocrystal in one go" }
 doi: "10.5281/zenodo.25296553"
-citation: "Islam, M. M. (2026). Nanocrystal Builder (Version 2.0.1) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25296553"
+citation: "Islam, M. M. (2026). Nanocrystal Builder (Version 2.0.2) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25296553"
 bibtex: |
   @software{islam_nanocrystal_builder,
     author    = {Islam, Md Moinul},
     title     = {Nanocrystal Builder},
     year      = {2026},
-    version   = {2.0.1},
+    version   = {2.0.2},
     publisher = {Zenodo},
     doi       = {10.5281/zenodo.25296553},
     url       = {https://doi.org/10.5281/zenodo.25296553}
