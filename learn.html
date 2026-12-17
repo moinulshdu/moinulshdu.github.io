@@ -6,11 +6,12 @@ description: "Teaching courses and educational articles by Md Moinul Islam on ph
 ---
 {% assign courses = site.courses | where_exp: "c", "c.draft != true" | sort: "order" %}
 {% assign posts = site.posts | where_exp: "post", "post.draft != true" %}
+{% assign links = site.links | where_exp: "l", "l.draft != true" | sort: "order" %}
 <div class="wrap">
   <header class="page-head">
     <h1>Learn</h1>
     <p class="lead">Teaching material and short explainers on physical chemistry, spectroscopy, nanomaterials and laboratory instrumentation — written for students and anyone curious.</p>
-    {% if courses.size > 0 and posts.size > 0 %}<nav class="jump"><a href="#courses">Courses</a><a href="#articles">Articles</a></nav>{% endif %}
+    <nav class="jump"><a href="#courses">Courses</a>{% if links.size > 0 %}<a href="#links">Links</a>{% endif %}<a href="#articles">Articles</a></nav>
   </header>
 
   <section id="courses" class="section">
@@ -26,6 +27,16 @@ description: "Teaching courses and educational articles by Md Moinul Islam on ph
       </div>
     {% endif %}
   </section>
+
+  {% if links.size > 0 %}
+  <section id="links" class="section">
+    <h2>Links</h2>
+    <p class="muted">Guides and other resources. Use Share to copy or send a link.</p>
+    <div class="link-list">
+      {% for link in links %}{% include link-card.html %}{% endfor %}
+    </div>
+  </section>
+  {% endif %}
 
   <section id="articles" class="section">
     <h2>Articles</h2>

@@ -1,0 +1,39 @@
+{%- comment -%}
+  One box in the Links section of the Learn page. Used as {% include link-card.html %} inside a loop over site.links (variable "link").
+  Picture: thumbnail (an image), else youtube (its preview picture, opens the video), else animation (.gif, .mp4 or .webm).
+  A link with external_url opens that address instead of a page on this site.
+{%- endcomment -%}
+{%- if link.external_url and link.external_url != "" -%}{%- assign href = link.external_url -%}{%- assign share = link.external_url -%}{%- assign ext = true -%}
+{%- else -%}{%- assign href = link.url | relative_url -%}{%- assign share = link.url | absolute_url -%}{%- assign ext = false -%}{%- endif -%}
+{%- assign yt = "" -%}
+{%- if link.youtube and link.youtube != "" -%}
+  {%- assign yt = link.youtube | split: "v=" | last | split: "&" | first | split: "youtu.be/" | last | split: "embed/" | last | split: "?" | first | split: "/" | last -%}
+{%- endif -%}
+{%- assign anim = link.animation | default: "" | downcase -%}
+{%- assign thumb = link.thumbnail | default: "" -%}
+<article class="card link-card" id="link-{{ link.slug | default: link.title | slugify }}">
+  {%- if thumb != "" or yt != "" or anim != "" %}
+  <div class="link-media">
+    {%- if yt != "" %}
+    <a class="link-video" href="https://www.youtube.com/watch?v={{ yt }}" target="_blank" rel="noopener" aria-label="Watch the video for {{ link.title | escape }} on YouTube">
+      <img src="{% if thumb != "" %}{{ thumb | relative_url }}{% else %}https://img.youtube.com/vi/{{ yt }}/hqdefault.jpg{% endif %}" alt="" loading="lazy">
+      <span class="link-play" aria-hidden="true">&#9654;</span>
+    </a>
+    {%- elsif thumb != "" %}
+    <a href="{{ href }}"{% if ext %} target="_blank" rel="noopener"{% endif %} tabindex="-1" aria-hidden="true"><img src="{{ thumb | relative_url }}" alt="" loading="lazy"></a>
+    {%- elsif anim contains ".mp4" or anim contains ".webm" %}
+    <a href="{{ href }}"{% if ext %} target="_blank" rel="noopener"{% endif %} tabindex="-1" aria-hidden="true"><video src="{{ link.animation | relative_url }}" autoplay muted loop playsinline></video></a>
+    {%- else %}
+    <a href="{{ href }}"{% if ext %} target="_blank" rel="noopener"{% endif %} tabindex="-1" aria-hidden="true"><img src="{{ link.animation | relative_url }}" alt="" loading="lazy"></a>
+    {%- endif %}
+  </div>
+  {%- endif %}
+  <div class="link-body">
+    <h3 class="link-title"><a href="{{ href }}"{% if ext %} target="_blank" rel="noopener"{% endif %}>{{ link.title }}</a></h3>
+    {% if link.summary %}<p class="link-sum">{{ link.summary | strip_html }}</p>{% endif %}
+    <p class="link-actions">
+      <a class="btn small primary" href="{{ href }}"{% if ext %} target="_blank" rel="noopener"{% endif %}>Open</a>
+      <button type="button" class="btn small share-btn" data-url="{{ share }}" data-title="{{ link.title | escape }}" aria-label="Share {{ link.title | escape }}">Share</button>
+    </p>
+  </div>
+</article>

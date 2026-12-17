@@ -1,0 +1,22 @@
+---
+layout: default
+---
+{%- comment -%} One page under Learn › Links (files in the _links folder). {%- endcomment -%}
+<article class="wrap article link-page">
+  <nav class="crumbs"><a href="{{ '/learn/' | relative_url }}">Learn</a> <span>/</span> <a href="{{ '/learn/#links' | relative_url }}">Links</a></nav>
+  <header class="article-head">
+    <h1>{{ page.title }}</h1>
+    {% if page.updated %}<p class="meta">Updated {{ page.updated | date: "%B %-d, %Y" }}</p>{% endif %}
+    {% if page.summary %}<p class="lead">{{ page.summary }}</p>{% endif %}
+    <p class="link-actions">
+      <button type="button" class="btn small share-btn" data-url="{{ page.url | absolute_url }}" data-title="{{ page.title | escape }}" aria-label="Share this page">Share</button>
+    </p>
+  </header>
+  <div class="prose">
+    {{ content }}
+  </div>
+  <footer class="article-foot">
+    <img src="{{ site.author.photo | relative_url }}" alt="" width="56" height="56">
+    <p>Written by <a href="{{ '/' | relative_url }}">{{ site.author.name }}</a> ({{ site.author.job_title }}, {{ site.author.affiliation }}). Questions or corrections? <a href="mailto:{{ site.author.email }}">Email me</a>.</p>
+  </footer>
+</article>

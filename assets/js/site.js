@@ -78,4 +78,24 @@
       if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
     });
   });
+
+  // Share buttons (Learn › Links): the phone's share menu where there is one, else copy the link
+  document.querySelectorAll(".share-btn[data-url]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var url = b.dataset.url, title = b.dataset.title || document.title;
+      var label = b.textContent;
+      var done = function (text) { b.textContent = text; b.classList.add("done"); setTimeout(function () { b.textContent = label; b.classList.remove("done"); }, 1800); };
+      var copy = function () {
+        var ok = function () { done("Link copied \u2713"); };
+        var manual = function () { window.prompt("Copy this link:", url); };
+        if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(url).then(ok, manual); return; }
+        var t = document.createElement("textarea"); t.value = url; t.setAttribute("readonly", ""); t.style.position = "fixed"; t.style.opacity = "0";
+        document.body.appendChild(t); t.select();
+        try { if (document.execCommand("copy")) ok(); else manual(); } catch (e) { manual(); }
+        document.body.removeChild(t);
+      };
+      var phone = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+      if (phone && navigator.share) { navigator.share({ title: title, url: url }).catch(function () {}); } else { copy(); }
+    });
+  });
 })();

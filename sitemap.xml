@@ -7,5 +7,6 @@ layout: null
 {% endunless %}{% endfor %}{% for app in site.apps %}  <url><loc>{{ app.url | absolute_url }}</loc><lastmod>{{ site.time | date_to_xmlschema }}</lastmod></url>
 {% endfor %}{% for pr in site.projects %}  <url><loc>{{ pr.url | absolute_url }}</loc><lastmod>{{ site.time | date_to_xmlschema }}</lastmod></url>
 {% endfor %}{% for c in site.courses %}{% unless c.draft %}  <url><loc>{{ c.url | absolute_url }}</loc><lastmod>{{ site.time | date_to_xmlschema }}</lastmod></url>
+{% endunless %}{% endfor %}{% for l in site.links %}{% unless l.draft or l.external_url and l.external_url != "" %}  <url><loc>{{ l.url | absolute_url }}</loc><lastmod>{{ site.time | date_to_xmlschema }}</lastmod></url>
 {% endunless %}{% endfor %}{% for post in site.posts %}{% unless post.draft %}  <url><loc>{{ post.url | absolute_url }}</loc><lastmod>{{ post.last_modified_at | default: post.date | date_to_xmlschema }}</lastmod></url>
 {% endunless %}{% endfor %}</urlset>

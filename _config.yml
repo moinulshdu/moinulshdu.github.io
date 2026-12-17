@@ -51,6 +51,9 @@ collections:
   projects:
     output: true
     permalink: /fun-projects/:name/
+  links:
+    output: true
+    permalink: /learn/links/:name/
 
 permalink: /learn/articles/:title/
 markdown: kramdown
@@ -70,6 +73,8 @@ defaults:
     values: { layout: course }
   - scope: { path: "", type: projects }
     values: { layout: project }
+  - scope: { path: "", type: links }
+    values: { layout: link }
   - scope: { path: "" }
     values: { layout: page }
 
