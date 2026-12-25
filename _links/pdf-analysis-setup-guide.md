@@ -853,7 +853,7 @@ Notes on the printout:
 
 #### The models
 
-Particle **size and shape are fixed** by each `.xyz` model, so they are tested by fitting several models (e.g. tetrahedra with N = 6–10 Cd per edge, a sphere, a cube) and comparing them. A series of models can be made in one go with [Nanocrystal Builder]({{ '/apps/nanocrystal-builder/' | relative_url }}) (desktop or [web app](https://moinulshdu.github.io/NanocrystalBuilder/)): choose the crystal structure (`.cif`), the shape and a size range, and save the series as `.xyz` files into `<DATASET>/models`.
+Particle **size and shape are fixed** by each `.xyz` model, so they are tested by fitting several models (e.g. tetrahedra with N = 6–10 Cd per edge, a sphere, a cube) and comparing them. A series of models can be made in one go with [Nanocrystal Builder]({{ '/apps/nanocrystal-builder/' | relative_url }}) : choose the crystal structure (`.cif`), the shape and a size range, and save the series as `.xyz` files into `<DATASET>/models`.
 
 #### Two scripts
 

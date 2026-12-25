@@ -5,8 +5,8 @@ tagline: "Has the ability to make nanocrystals of any shape, size and truncation
 icon: /images/apps/nanocrystal-builder.svg
 repo: "NanocrystalBuilder"            # GitHub repository name (github.com/moinulshdu/<repo>)
 status: released          # released  or  coming-soon
-web_app: "https://moinulshdu.github.io/NanocrystalBuilder/"  # browser / phone version
-platforms: [Windows, macOS, Linux, Browser iPhone Android Computer]
+<!-- web_app: "https://moinulshdu.github.io/NanocrystalBuilder/"  # browser / phone version -->
+platforms: [Windows, macOS, Linux]
 tags: [Crystallography, Modelling, PDF analysis]
 screenshots:
   - { src: /images/apps/nanocrystal-builder/main-window.png, caption: "A truncated CdSe tetrahedron coloured by number of bonds, with its atom counts and coordination" }
@@ -33,7 +33,8 @@ Nanocrystal Builder generates atom-by-atom models (.xyz files) of nanocrystals f
 
 Models render quickly, with an optional perspective view. The main advantage is series mode: it builds a whole family of nanocrystals of the same shape in one go and saves each as an .xyz file. This is especially useful for methods such as pair distribution function (PDF) analysis, where many candidate structures must be built and tested against the data.
 
-Nanocrystal Builder runs as a desktop app on Windows, macOS and Linux, and is easy to install. Since version 2.0, it also runs [in a web browser](https://moinulshdu.github.io/NanocrystalBuilder/), so you can build and view nanocrystals, or a whole series of them, on your phone.
+Nanocrystal Builder runs as a desktop app on Windows, macOS and Linux, and is easy to install. 
+<!-- Since version 2.0, it also runs [in a web browser](https://moinulshdu.github.io/NanocrystalBuilder/), so you can build and view nanocrystals, or a whole series of them, on your phone. -->
 
 If Nanocrystal Builder helps your work, please cite it. Copy the reference or the BibTeX entry below, or use the **Cite this repository** button on its [GitHub page](https://github.com/moinulshdu/NanocrystalBuilder). Please also cite the crystal structures you used; the app shows the source paper and database link for each one.
 
