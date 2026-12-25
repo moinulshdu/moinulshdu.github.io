@@ -38,7 +38,16 @@ layout: default
     {{ content }}
 
     <h2 id="download">Download &amp; install</h2>
-    {% if page.status == "released" %}
+    {% if page.status == "released" and page.installers %}
+    <p>The app is free and open source. You do not need Python or anything else. The downloads and release notes are on GitHub.</p>
+    <p><a class="btn primary" href="{{ gh }}/releases/latest" target="_blank" rel="noopener">Download the latest release on GitHub →</a></p>
+    <p>On the release page, under <strong>Assets</strong>, choose the file for your computer:</p>
+    <ul>
+      {% for f in page.installers %}<li><strong>{{ f.for }}:</strong> the file ending in <code>{{ f.file }}</code>. {{ f.how }}</li>
+      {% endfor %}
+    </ul>
+    <p class="muted">The installers are not signed with a paid certificate, so your computer shows a warning the first time. Questions or bugs: <a href="{{ gh }}/issues" target="_blank" rel="noopener">open an issue on GitHub</a>.</p>
+    {% elsif page.status == "released" %}
     <p>The app is free and open source. Downloads, release notes and the full installation guide are on GitHub.</p>
     <p><a class="btn primary" href="{{ gh }}/releases/latest" target="_blank" rel="noopener">Download the latest release on GitHub →</a></p>
     <ol>
